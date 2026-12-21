@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d1d">
+<title>Raven Routine</title>
+<style>
+:root{--bg:#100d1d;--panel:#1b1730;--panel2:#24203c;--text:#f7f2ff;--muted:#b8afca;--purple:#a78bfa;--gold:#f5c96a;--pink:#ed91cf;--line:#39304f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#30204b 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#100d1deF;backdrop-filter:blur(12px);z-index:4}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#7653b8,#211934);display:grid;place-items:center;font-size:25px;box-shadow:0 0 24px #8b5cf655}
+h1{font-size:17px;margin:0}small,.muted{color:var(--muted)}main{padding:8px 16px 100px;max-width:760px;margin:auto}.screen{display:none}.screen.active{display:block}
+.card{background:linear-gradient(145deg,#211b36,#191529);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 28px #0002}
+h2{font-size:21px;margin:8px 0 4px}h3{font-size:16px;margin:0 0 10px}.quote{color:#e9d8ff;font-size:15px;line-height:1.5}.pill{display:inline-block;padding:6px 10px;border-radius:30px;background:#33274d;color:#e8d9ff;font-size:12px;margin:3px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#171326f2;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(14px)}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;padding:4px 8px}nav button b{font-size:20px}nav button.on{color:var(--gold)}
+button,.btn{border:0;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#6841ae);color:white;padding:11px 14px;font-weight:650;cursor:pointer}
+button.secondary{background:#332b49;color:#eee5ff;border:1px solid #514269}button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+input,select{background:#120f20;color:var(--text);border:1px solid #514269;border-radius:11px;padding:11px;width:100%;font:inherit}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{background:#191529;border:1px solid var(--line);border-radius:13px;padding:10px;color:var(--text);text-align:left}.choice.selected{border:2px solid var(--gold);background:#302544}.choice small{display:block;margin-top:3px}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:#a78bfa}.task.done span{text-decoration:line-through;color:var(--muted)}
+.studio{display:grid;grid-template-columns:minmax(120px, .85fr) 1.15fr;gap:12px;align-items:start}.preview{background:radial-gradient(circle at 50% 40%,#493365,#1b1530 70%);border:1px solid #594472;border-radius:20px;padding:10px;position:sticky;top:80px;text-align:center;min-height:250px}
+.avatar{height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.face{width:92px;height:112px;border-radius:44% 44% 47% 47%;position:relative;border:2px solid #261b29;box-shadow:inset 0 -8px 0 #0001}.hair{position:absolute;top:-7px;left:-4px;width:100px;height:43px;border-radius:55% 55% 25% 25%;background:#24172c;z-index:2}.eyes{position:absolute;top:45px;left:20px;font-size:16px;letter-spacing:13px;white-space:nowrap}.mouth{position:absolute;top:72px;left:38px;font-size:18px}.body{width:118px;height:72px;border-radius:38px 38px 14px 14px;margin-top:-3px;border:2px solid #21182c;position:relative}.body:after{content:"";position:absolute;top:12px;left:50%;width:25px;height:25px;transform:translateX(-50%);border-radius:50%;background:#ffffff24}.pet{font-size:47px;position:absolute;right:0;bottom:8px;filter:drop-shadow(0 4px 4px #0006)}.spark{position:absolute;color:var(--gold);font-size:17px;animation:twinkle 1.5s infinite alternate}.s1{top:22px;left:12px}.s2{top:75px;right:8px}@keyframes twinkle{to{transform:scale(1.5) rotate(25deg);opacity:.4}}
+.section-title{margin:17px 0 7px;font-size:13px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.swatches{display:flex;flex-wrap:wrap;gap:7px}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #ffffff44;cursor:pointer}.swatch.sel{outline:2px solid var(--gold);outline-offset:2px}
+.ravenwear{font-size:12px;color:var(--muted);margin-top:3px}
+@media(max-width:420px){.studio{grid-template-columns:112px 1fr;gap:8px}.preview{padding:6px;min-height:230px}.avatar{height:190px;transform:scale(.9)}.face{width:82px;height:100px}.hair{width:90px}.body{width:105px}.choice{padding:8px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">🐦‍⬛</div><div><h1>Raven Routine</h1><small>Sua vida, seu ritmo.</small></div></div><span class="pill">prévia 0.2</span></header>
+<main>
+<section id="home" class="screen active">
+<div class="card"><span class="pill">Um passo de cada vez</span><h2>Olá! 💜</h2><p class="quote" id="quote">Você não precisa fazer tudo hoje. Um passo já é alguma coisa.</p></div>
+<div class="card"><h3>Seu dia, do seu jeito</h3><p class="muted" id="taskSummary">Nenhuma atividade cadastrada ainda.</p><button onclick="show('routine')">Organizar minha rotina</button></div>
+<div class="card"><h3>Seu universo</h3><p class="muted">Personalize seu avatar e seu companheiro Raven.</p><button class="secondary" onclick="show('studio')">Abrir Estúdio Raven ✨</button></div>
+</section>
+<section id="routine" class="screen">
+<h2>Minha rotina</h2><p class="muted">Você escolhe os dias e decide se quer horário fixo.</p>
+<div class="card"><label>Nome da atividade</label><input id="taskName" placeholder="Ex.: Lanche">
+<label>Quando acontece?</label><select id="frequency"><option value="Todos os dias">Todos os dias</option><option value="Segunda a sexta">Segunda a sexta</option><option value="Uma vez">Uma vez</option><option value="Dias escolhidos">Dias escolhidos</option></select>
+<div id="days" class="swatches" style="margin-top:8px;display:none"><button class="choice">Seg</button><button class="choice">Ter</button><button class="choice">Qua</button><button class="choice">Qui</button><button class="choice">Sex</button><button class="choice">Sáb</button><button class="choice">Dom</button></div>
+<label>Como prefere organizar o horário?</label><div class="grid"><button class="choice selected" id="fixedBtn" onclick="setTime(true)">🕒 Horário fixo</button><button class="choice" id="flexBtn" onclick="setTime(false)">🌿 Sem horário fixo</button></div>
+<div id="timeWrap"><label>Horário</label><input id="taskTime" type="time" value="18:00"></div>
+<button style="width:100%;margin-top:14px" onclick="addTask()">Adicionar atividade</button></div>
+<div class="card"><h3>Atividades cadastradas</h3><div id="tasks"><p class="muted">Ainda não há atividades.</p></div></div>
+</section>
+<section id="studio" class="screen">
+<h2>Estúdio Raven ✨</h2><p class="muted">Misture estilos, experimente e crie alguém com a sua cara.</p>
+<div class="studio">
+<div class="preview"><div class="avatar"><span class="spark s1">✦</span><span class="spark s2">✧</span><div class="hair" id="hair"></div><div class="face" id="face"><div class="eyes" id="eyes">• •</div><div class="mouth" id="mouth">⌣</div></div><div class="body" id="body"></div><div class="pet" id="pet">🐦‍⬛</div></div><strong>Você & Raven</strong><div class="ravenwear" id="ravenwear">Raven: penas naturais</div></div>
+<div>
+<div class="section-title">Tom de pele</div><div class="swatches" id="skins"></div>
+<div class="section-title">Cabelo</div><div class="grid" id="hairs"></div>
+<div class="section-title">Cor do cabelo</div><div class="swatches" id="haircolors"></div>
+<div class="section-title">Expressão facial</div><div class="grid" id="faces"></div>
+<div class="section-title">Roupa</div><div class="grid" id="outfits"></div>
+<div class="section-title">Sapatos</div><div class="grid" id="shoes"></div>
+<div class="section-title">Acessórios</div><div class="grid" id="accessories"></div>
+<div class="section-title">Estilo do Raven</div><div class="grid" id="pets"></div>
+<div class="section-title">Acessório do Raven</div><div class="grid" id="petwear"></div>
+<button style="width:100%;margin-top:14px" onclick="saveAvatar()">Salvar meu personagem</button>
+</div></div>
+<div class="card"><p class="muted" id="savedMsg">Suas escolhas ficam salvas neste dispositivo.</p></div>
+</section>
+<section id="profile" class="screen">
+<h2>Meu perfil</h2><div class="card"><h3>Preferências pessoais</h3><p class="muted">Na versão integrada, esta área receberá suas necessidades, condições que deseja registrar, preferências de adaptação e controles de privacidade. Essas informações serão privadas por padrão.</p><span class="pill">Privado por padrão</span><span class="pill">Compartilhamento opcional</span></div>
+<div class="card"><h3>Acessibilidade</h3><p class="muted">A versão final terá controles para reduzir animações, sons, brilhos e estímulos visuais.</p></div>
+</section>
+</main>
+<nav><button class="on" data-screen="home" onclick="show('home')"><b>⌂</b>Início</button><button data-screen="routine" onclick="show('routine')"><b>☷</b>Rotina</button><button data-screen="studio" onclick="show('studio')"><b>✧</b>Avatar</button><button data-screen="profile" onclick="show('profile')"><b>♡</b>Perfil</button></nav>
+<script>
+const quotes=["Você não precisa fazer tudo hoje. Um passo já é alguma coisa.","Seu ritmo não é um defeito. É seu ritmo.","Descansar também faz parte da caminhada.","Pequenas conquistas também são conquistas.","Você merece cuidado mesmo nos dias difíceis."];
+document.getElementById('quote').textContent=quotes[new Date().getDate()%quotes.length];
+let fixed=true,tasks=JSON.parse(localStorage.getItem('rr_tasks')||'[]');
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.screen===id));}
+function setTime(v){fixed=v;document.getElementById('fixedBtn').classList.toggle('selected',v);document.getElementById('flexBtn').classList.toggle('selected',!v);document.getElementById('timeWrap').style.display=v?'block':'none';}
+function addTask(){let n=document.getElementById('taskName').value.trim();if(!n){alert('Digite o nome da atividade.');return;}tasks.push({name:n,freq:document.getElementById('frequency').value,time:fixed?document.getElementById('taskTime').value:'Sem horário fixo',done:false});localStorage.setItem('rr_tasks',JSON.stringify(tasks));document.getElementById('taskName').value='';renderTasks();}
+function renderTasks(){let el=document.getElementById('tasks');el.innerHTML='';if(!tasks.length)el.innerHTML='<p class="muted">Ainda não há atividades.</p>';tasks.forEach((t,i)=>{let d=document.createElement('div');d.className='task'+(t.done?' done':'');d.innerHTML=`<input type="checkbox" ${t.done?'checked':''} aria-label="Concluir"><div style="flex:1"><span>${esc(t.name)}</span><small style="display:block">${esc(t.freq)} · ${esc(t.time)}</small></div><button class="ghost" aria-label="Excluir">×</button>`;d.querySelector('input').onchange=()=>{tasks[i].done=!tasks[i].done;saveTasks()};d.querySelector('button').onclick=()=>{tasks.splice(i,1);saveTasks()};el.appendChild(d)});document.getElementById('taskSummary').textContent=tasks.length?`${tasks.filter(t=>!t.done).length} atividade(s) pendente(s) · ${tasks.filter(t=>t.done).length} concluída(s).`:'Nenhuma atividade cadastrada ainda.';}
+function saveTasks(){localStorage.setItem('rr_tasks',JSON.stringify(tasks));renderTasks()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const options={
+skins:[['#f6d7bd','Pele clara'],['#e8b994','Pele clara média'],['#d69a70','Pele média'],['#b97850','Pele morena'],['#925b3f','Pele castanha'],['#633b2d','Pele escura'],['#40271f','Pele retinta'],['#f0c7a9','Pele pêssego'],['#ad765d','Pele quente'],['#79513f','Pele profunda']],
+hair:['Liso curto','Liso longo','Ondulado','Cacheado','Crespo afro','Tranças','Dreads','Coque','Bob','Raspado','Franja','Moicano'],
+haircolors:['#211526','#4a2b20','#8b542f','#d7ae58','#d9d5d2','#9b3d62','#6842a3','#315b78'],
+faces:['Sorriso','Tranquilo','Animado','Sonolento','Surpreso','Pensativo'],
+outfits:['Moletom roxo','Camiseta básica','Jaqueta preta','Look gótico','Conjunto esportivo','Vestido','Camisa social','Suéter confortável','Estampa arco-íris','Coleção infinito','Casaco estrelado','Look alternativo'],
+shoes:['Tênis','Botas','Coturno','Sandálias','Sapato social','Tênis colorido','Pantufas','Bota brilhante'],
+accessories:['Sem acessório','Óculos','Brincos','Colar','Piercing','Boné','Tiara','Bolsa','Fones abafadores','Presilha'],
+pets:['Corvo clássico','Raven estilizado','Raven fofinho'],
+petwear:['Penas naturais','Mini capa roxa','Cachecol dourado','Chapéu pequeno','Laço roxo','Óculos divertidos','Coleira de estrelas','Asas brilhantes','Coroa','Bandana']
+};
+let selected={skin:0,hair:0,haircolor:0,face:0,outfit:0,shoes:0,accessories:0,pet:0,petwear:0};
+function makeSwatches(id,arr,key,colors=false){let el=document.getElementById(id);arr.forEach((v,i)=>{let b=document.createElement('button');b.className='swatch'+(i===selected[key]?' sel':'');b.style.background=colors?v[0]:v;b.title=colors?v[1]:v;b.onclick=()=>{selected[key]=i;makeSwatches(id,arr,key,colors);updatePreview()};el.appendChild(b)})}
+function makeChoices(id,arr,key){let el=document.getElementById(id);arr.forEach((v,i)=>{let b=document.createElement('button');b.className='choice'+(i===selected[key]?' selected':'');b.textContent=v;b.onclick=()=>{selected[key]=i;makeChoices(id,arr,key);updatePreview()};el.appendChild(b)})}
+makeSwatches('skins',options.skins,'skin',true);makeSwatches('haircolors',options.haircolors.map(c=>[c,c]),'haircolor',true);
+makeChoices('hairs',options.hair,'hair');makeChoices('faces',options.faces,'face');makeChoices('outfits',options.outfits,'outfit');makeChoices('shoes',options.shoes,'shoes');makeChoices('accessories',options.accessories,'accessories');makeChoices('pets',options.pets,'pet');makeChoices('petwear',options.petwear,'petwear');
+function updatePreview(){document.getElementById('face').style.background=options.skins[selected.skin][0];document.getElementById('hair').style.background=options.haircolors[selected.haircolor];document.getElementById('hair').style.height=selected.hair===9?'15px':selected.hair===4?'58px':'43px';document.getElementById('eyes').textContent=['• •','— —','✦ ✦','• •','O O','• •'][selected.face];document.getElementById('mouth').textContent=['⌣','—','ᴗ','﹏','o','⌁'][selected.face];let colors=['#7546a8','#5c536c','#22202a','#3e2448','#3e7b80','#b54c82','#66718f','#8271a7','#c45a86','#5d3c9b','#39405d','#292333'];document.getElementById('body').style.background=colors[selected.outfit];document.getElementById('pet').textContent=['🐦‍⬛','🐦‍⬛','🐦‍⬛'][selected.pet];document.getElementById('ravenwear').textContent='Raven: '+options.petwear[selected.petwear]+' · '+options.pets[selected.pet];}
+function saveAvatar(){localStorage.setItem('rr_avatar',JSON.stringify(selected));document.getElementById('savedMsg').textContent='Personagem salvo! Você pode voltar e mudar quando quiser. ✨';}
+let saved=JSON.parse(localStorage.getItem('rr_avatar')||'null');if(saved){selected={...selected,...saved};document.getElementById('savedMsg').textContent='Seu personagem salvo foi carregado.';document.querySelectorAll('.swatches,.grid').forEach(e=>e.innerHTML='');makeSwatches('skins',options.skins,'skin',true);makeSwatches('haircolors',options.haircolors.map(c=>[c,c]),'haircolor',true);makeChoices('hairs',options.hair,'hair');makeChoices('faces',options.faces,'face');makeChoices('outfits',options.outfits,'outfit');makeChoices('shoes',options.shoes,'shoes');makeChoices('accessories',options.accessories,'accessories');makeChoices('pets',options.pets,'pet');makeChoices('petwear',options.petwear,'petwear');}
+updatePreview();renderTasks();
+</script>
+</body></html>
